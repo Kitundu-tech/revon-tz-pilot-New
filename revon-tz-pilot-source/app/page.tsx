@@ -913,10 +913,10 @@ export default function HomePage() {
               revonglobal.com
             </a>
             <a
-              href="mailto:drmd.136@mail.grokbot.com"
+              href="mailto:sales@revonglobal.com"
               className="underline decoration-white/30 underline-offset-4 transition hover:text-white"
             >
-              drmd.136@mail.grokbot.com
+              sales@revonglobal.com
             </a>
           </div>
           <p className="mx-auto max-w-xl text-[12px] leading-relaxed text-white/45">

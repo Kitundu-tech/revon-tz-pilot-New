@@ -39,7 +39,7 @@ export default function LeadForm() {
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) {
-        setError(json.error ?? "Something went wrong. Please try again, or email drmd.136@mail.grokbot.com.");
+        setError(json.error ?? "Something went wrong. Please try again, or email sales@revonglobal.com.");
         setStatus("error");
         return;
       }
@@ -83,10 +83,10 @@ export default function LeadForm() {
             <span aria-hidden="true">→</span>
           </a>
           <a
-            href="mailto:drmd.136@mail.grokbot.com"
+            href="mailto:sales@revonglobal.com"
             className="text-[#555] underline-offset-4 hover:text-[#111] hover:underline"
           >
-            Questions? drmd.136@mail.grokbot.com
+            Questions? sales@revonglobal.com
           </a>
         </div>
       </div>
