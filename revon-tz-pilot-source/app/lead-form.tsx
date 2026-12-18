@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputClass =
-  "mt-1.5 block w-full rounded-xl border border-[#d9d4ca] bg-[#faf8f4] px-4 py-3 text-[15px] font-medium text-[#111] placeholder:text-[#8a8a8a] outline-none transition focus:border-[#111] focus:bg-white focus:ring-3 focus:ring-[#e0a83a]/30";
+  "mt-1.5 block w-full rounded-xl border border-[#d9d4ca] bg-[#faf8f4] px-4 py-3 text-[15px] font-medium text-[#1c1c1c] placeholder:text-[#8a8a8a] outline-none transition focus:border-[#0d0d0d] focus:bg-white focus:ring-3 focus:ring-[#e0a83a]/30";
 
 export default function LeadForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -54,7 +54,7 @@ export default function LeadForm() {
   if (status === "success") {
     return (
       <div
-        className="rounded-3xl border-2 border-[#111] bg-white p-7 text-left text-[#111] sm:p-10"
+        className="rounded-3xl border-2 border-[#0d0d0d] bg-white p-7 text-left text-[#1c1c1c] sm:p-10"
         role="status"
         aria-live="polite"
       >
@@ -64,18 +64,18 @@ export default function LeadForm() {
         <p className="mt-5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a8a8a]">
           Pilot Application Received
         </p>
-        <h3 className="mt-2 text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-[#111] sm:text-[30px]">
-          Asante{firstName ? `, ${firstName}` : ""}. Your free Tanzania pilot spot is saved.
+        <h3 className="mt-2 text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-[#0d0d0d] sm:text-[30px]">
+          Thank you{firstName ? `, ${firstName}` : ""}. Your free Tanzania pilot spot is saved.
         </h3>
         <p className="mt-3 text-[15.5px] leading-relaxed text-[#444]">
-          Boaz Mkumbo&apos;s onboarding team has received your application. Keep an eye on your email and
-          WhatsApp—we&apos;ll send your free training access, private Tanzania WhatsApp community invite, and next steps
+          Revon Global has received your application. Keep an eye on your email and
+          WhatsApp. We will send your free training access, private Tanzania WhatsApp community invite, and next steps
           shortly.
         </p>
         <div className="mt-7 flex flex-col gap-3 border-t border-[#ececec] pt-6 text-[14px] font-bold sm:flex-row sm:items-center sm:gap-6">
           <a
             href="https://revonglobal.com"
-            className="inline-flex items-center gap-1.5 text-[#111] underline decoration-[#e0a83a] decoration-2 underline-offset-4 hover:text-[#a46a30]"
+            className="inline-flex items-center gap-1.5 text-[#1c1c1c] underline decoration-[#e0a83a] decoration-2 underline-offset-4 hover:text-[#a46a30]"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -84,7 +84,7 @@ export default function LeadForm() {
           </a>
           <a
             href="mailto:sales@revonglobal.com"
-            className="text-[#555] underline-offset-4 hover:text-[#111] hover:underline"
+            className="text-[#555] underline-offset-4 hover:text-[#1c1c1c] hover:underline"
           >
             Questions? sales@revonglobal.com
           </a>
@@ -96,7 +96,7 @@ export default function LeadForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-3xl bg-white p-6 text-left text-[#111] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] sm:p-9"
+      className="rounded-3xl bg-white p-6 text-left text-[#1c1c1c] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] sm:p-9"
       noValidate
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ececec] pb-5">
@@ -104,18 +104,18 @@ export default function LeadForm() {
           <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a8a]">
             Step 01 · 60-Second Application
           </p>
-          <h3 className="mt-1 text-[20px] font-extrabold tracking-tight text-[#111] sm:text-[22px]">
+          <h3 className="mt-1 text-[20px] font-extrabold tracking-tight text-[#0d0d0d] sm:text-[22px]">
             Claim Your Free Tanzania Pilot Spot
           </h3>
         </div>
-        <span className="shrink-0 rounded-full bg-[#111] px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-wider text-white">
+        <span className="shrink-0 rounded-full bg-[#0d0d0d] px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-wider text-white">
           FREE ($0)
         </span>
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="block text-[13.5px] font-extrabold text-[#111]">
+          <label htmlFor="name" className="block text-[13.5px] font-extrabold text-[#1c1c1c]">
             Full name <span className="text-[#a46a30]">*</span>
           </label>
           <input
@@ -130,7 +130,7 @@ export default function LeadForm() {
           />
         </div>
         <div>
-          <label htmlFor="email" className="block text-[13.5px] font-extrabold text-[#111]">
+          <label htmlFor="email" className="block text-[13.5px] font-extrabold text-[#1c1c1c]">
             Email address <span className="text-[#a46a30]">*</span>
           </label>
           <input
@@ -147,7 +147,7 @@ export default function LeadForm() {
       </div>
 
       <div className="mt-4">
-        <label htmlFor="whatsapp" className="block text-[13.5px] font-extrabold text-[#111]">
+        <label htmlFor="whatsapp" className="block text-[13.5px] font-extrabold text-[#1c1c1c]">
           WhatsApp number <span className="font-semibold text-[#8a8a8a]">(for private Tanzania community invite)</span>
         </label>
         <input
@@ -162,7 +162,7 @@ export default function LeadForm() {
       </div>
 
       <div className="mt-4">
-        <label htmlFor="storeOrNiche" className="block text-[13.5px] font-extrabold text-[#111]">
+        <label htmlFor="storeOrNiche" className="block text-[13.5px] font-extrabold text-[#1c1c1c]">
           Your niche, idea, or current store/page <span className="text-[#a46a30]">*</span>
         </label>
         <input
@@ -176,16 +176,16 @@ export default function LeadForm() {
         />
       </div>
 
-      <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-[#e5e1d8] bg-[#f6f4ef] px-4 py-3.5 text-[14px] leading-snug text-[#333] transition has-[:checked]:border-[#111] has-[:checked]:bg-[#faf6ec] hover:border-[#d9d4ca]">
+      <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-[#e5e1d8] bg-[#f6f4ef] px-4 py-3.5 text-[14px] leading-snug text-[#333] transition has-[:checked]:border-[#0d0d0d] has-[:checked]:bg-[#faf6ec] hover:border-[#d9d4ca]">
         <input
           type="checkbox"
           name="confirm"
           required
-          className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#111]"
+          className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#0d0d0d]"
         />
         <span>
-          <b className="font-extrabold text-[#111]">I&apos;m based in Tanzania</b> and happy to test{" "}
-          <span className="font-bold text-[#111]">revonglobal.com</span> and share an honest review once I see real
+          <b className="font-extrabold text-[#1c1c1c]">I&apos;m based in Tanzania</b> and happy to test{" "}
+          <span className="font-bold text-[#1c1c1c]">Revon Global</span> and share an honest review once I see real
           results. <span className="text-[#a46a30]">*</span>
         </span>
       </label>
