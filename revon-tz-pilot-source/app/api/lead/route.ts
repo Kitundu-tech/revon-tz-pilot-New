@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const CONTACT_EMAIL = "drmd.136@mail.grokbot.com";
+const CONTACT_EMAIL = "sales@revonglobal.com";
 const OFFER_TIER = "Free Pilot Training";
 
 function str(v: unknown, max: number): string {
@@ -31,7 +31,7 @@ async function createNotionLead(lead: Lead): Promise<boolean> {
 
   const isUrl = looksLikeUrl(lead.storeOrNiche);
   const notes = [
-    "Signed up via the free Tanzania dropshipping training page.",
+    "Signed up via the free Revon Global Tanzania dropshipping pilot page.",
     "Confirmed: based in Tanzania and happy to share an honest review if they succeed.",
     isUrl ? null : `Experience / niche: ${lead.storeOrNiche}`,
     isUrl ? null : "(Input was not a URL, so “Store or Niche URL” was left empty.)",
@@ -74,17 +74,17 @@ async function createNotionLead(lead: Lead): Promise<boolean> {
 async function sendWelcomeEmail(lead: { name: string; email: string }): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
-  const from = process.env.RESEND_FROM_EMAIL || "Revon Global <beth.t@example.com>";
+  const from = process.env.RESEND_FROM_EMAIL || "Revon Global <sales@revonglobal.com>";
   const first = lead.name.split(/\s+/)[0] || "there";
 
   const text = [
     `Hi ${first},`,
     "",
-    "Thanks for joining the free Tanzania dropshipping training with Revon Global.",
+    "Thanks for joining the free Revon Global Tanzania dropshipping pilot.",
     "",
-    "We'll email you the training details, WhatsApp community access, and your next steps shortly. Everything is free — nothing to buy.",
+    "We'll email you the next steps, WhatsApp community access, and how to sell verified in-stock products. Everything is free — nothing to buy.",
     "",
-    "In the meantime, you can browse the Revon Global catalog at https://revonglobal.com.",
+    "In the meantime, you can browse Revon Global at https://revonglobal.com.",
     `Questions? Reply to this email or write to ${CONTACT_EMAIL}.`,
     "",
     "— Revon Global · Tanzania Pilot",
@@ -92,9 +92,9 @@ async function sendWelcomeEmail(lead: { name: string; email: string }): Promise<
 
   const html = `<div style="font-family:Georgia,serif;color:#1c1f1d;max-width:560px;line-height:1.6">
 <p>Hi ${escapeHtml(first)},</p>
-<p>Thanks for joining the free Tanzania dropshipping training with Revon Global.</p>
-<p>We&apos;ll email you the training details, WhatsApp community access, and your next steps shortly. Everything is free — nothing to buy.</p>
-<p>In the meantime, you can browse the Revon Global catalog at <a href="https://revonglobal.com" style="color:#0f6b4f">revonglobal.com</a>.</p>
+<p>Thanks for joining the free Revon Global Tanzania dropshipping pilot.</p>
+<p>We&apos;ll email you the next steps, WhatsApp community access, and how to sell verified in-stock products. Everything is free — nothing to buy.</p>
+<p>In the meantime, you can browse Revon Global at <a href="https://revonglobal.com" style="color:#0f6b4f">revonglobal.com</a>.</p>
 <p>Questions? Reply to this email or write to <a href="mailto:${CONTACT_EMAIL}" style="color:#0f6b4f">${CONTACT_EMAIL}</a>.</p>
 <p style="color:#6f7672">— Revon Global · Tanzania Pilot</p>
 </div>`;
@@ -107,7 +107,7 @@ async function sendWelcomeEmail(lead: { name: string; email: string }): Promise<
         from,
         to: [lead.email],
         reply_to: CONTACT_EMAIL,
-        subject: "Welcome to the free Revon Global Tanzania dropshipping training",
+        subject: "Welcome to the free Revon Global Tanzania dropshipping pilot",
         text,
         html,
       }),
@@ -154,11 +154,22 @@ export async function POST(request: Request) {
   }
 
   const lead: Lead = { name, email, storeOrNiche, whatsapp };
-  const [notionSaved, welcomeEmailSent] = await Promise.all([createNotionLead(lead), sendWelcomeEmail(lead)]);
+  const notionSaved = await createNotionLead(lead);
+  if (!notionSaved) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "We couldn't save your application. Please try again, or email sales@revonglobal.com.",
+      },
+      { status: 502 },
+    );
+  }
+
+  const welcomeEmailSent = await sendWelcomeEmail(lead);
 
   return NextResponse.json({
     ok: true,
-    message: "Signup received. We'll email you the training details shortly.",
+    message: "Signup received. We'll email you the next steps shortly.",
     offerTier: OFFER_TIER,
     integrations: { notionSaved, welcomeEmailSent },
   });
@@ -167,7 +178,7 @@ export async function POST(request: Request) {
 export async function GET() {
   return NextResponse.json({
     ok: true,
-    service: "Revon Global free Tanzania dropshipping training signup",
+    service: "Revon Global free Tanzania dropshipping pilot signup",
     configured: {
       notion: Boolean(process.env.NOTION_API_KEY && process.env.NOTION_CRM_DB_ID),
       email: Boolean(process.env.RESEND_API_KEY),
