@@ -1,692 +1,930 @@
-import FaqAccordion from "./faq-accordion";
+import FaqAccordion, { type FaqItem } from "./faq-accordion";
 import LeadForm from "./lead-form";
 
-const trustItems = [
-  "Zero course fees",
-  "China → Tanzania air freight",
-  "1-on-1 coaching",
-  "No inventory upfront",
+const HIGHLIGHT =
+  "bg-[linear-gradient(180deg,transparent_58%,#e0a83a_58%,#e0a83a_90%,transparent_90%)] px-1 [box-decoration-break:clone] [-webkit-box-decoration-break:clone]";
+
+const CTA_BTN =
+  "inline-flex w-full max-w-md items-center justify-center gap-2 rounded-2xl bg-[#e0a83a] px-6 py-4 text-center text-[16px] font-extrabold text-[#241804] shadow-[0_14px_30px_-10px_rgba(224,168,58,0.65)] transition hover:bg-[#e8b54f] sm:text-[17px]";
+
+const ORDER_STAGES = [
+  {
+    num: "01",
+    label: "Buyer Pays You",
+    title: "Customer orders on IG, TikTok, WhatsApp, Jumia, or your store",
+    detail: "You collect payment from your Tanzanian buyer first—zero money locked in stock.",
+  },
+  {
+    num: "02",
+    label: "Revon Wallet",
+    title: "Fund your Revon Global wallet via Mobile Money, Bank, or Card",
+    detail: "Only pay the factory cost and shipping after your customer has already paid you.",
+  },
+  {
+    num: "03",
+    label: "China Factory QC",
+    title: "Verified factory sources item & sends quality-check photos",
+    detail: "Inspect real QC photos of your customer's item before anything leaves China.",
+  },
+  {
+    num: "04",
+    label: "China → TZ Air Freight",
+    title: "Dispatched by air freight to Tanzania with live tracking",
+    detail: "Track the parcel from China to Tanzania so you can keep your customer updated.",
+  },
+  {
+    num: "05",
+    label: "Keep Your Margin",
+    title: "Deliver locally & keep the profit between retail and factory price",
+    detail: "Repeat across winning products without renting a warehouse or holding dead stock.",
+  },
 ];
 
-const heroOrderPreview = [
+const STEPS = [
   {
-    step: "01",
-    label: "Buyer pays you",
-    detail: "Instagram, WhatsApp, TikTok, or your store",
-    badge: "No stock needed",
+    step: "STEP 01",
+    tag: "60 sec",
+    title: "Apply Free in 60 Seconds",
+    bullets: [
+      {
+        lead: "Zero fees, zero card details.",
+        rest: "Fill out the short pilot application below with your name, email, WhatsApp number, and the niche or business idea you want to build.",
+      },
+      {
+        lead: "Open to beginners and active sellers in Tanzania.",
+        rest: "Whether you have never sold online before or already run an Instagram/WhatsApp shop, we meet you where you are.",
+      },
+      {
+        lead: "Fast onboarding confirmation.",
+        rest: "Your application goes directly to Dr Boaz Mkumbo MD's pilot onboarding queue so we can send your next steps promptly.",
+      },
+    ],
   },
   {
-    step: "02",
-    label: "Order on Revon Global",
-    detail: "Pay factory + shipping via mobile money, bank, or card",
-    badge: "After you get paid",
-  },
-  {
-    step: "03",
-    label: "Factory QC photos",
-    detail: "Verified China factory checked before dispatch",
-    badge: "Photo proof",
-  },
-  {
-    step: "04",
-    label: "China → TZ air freight",
-    detail: "Tracked delivery to Dar, Arusha, Mwanza, Dodoma & beyond",
-    badge: "Live tracking",
-  },
-];
-
-const journeySteps = [
-  {
-    n: "01",
-    title: "Apply in 60 Seconds (Free)",
-    body: "Share your name, email, WhatsApp number, and what you want to sell—or your current Instagram, TikTok, or store link—in the short form below.",
-    deliverable: "Pilot review & onboarding email",
-    icon: (
-      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="M9 12h6M9 16h4M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    n: "02",
+    step: "STEP 02",
+    tag: "Day 1",
     title: "Join the Private Tanzania WhatsApp Community",
-    body: "Accepted applicants are added to our dedicated Tanzania dropshipping WhatsApp group to learn, ask real questions, and build alongside fellow Tanzanian sellers.",
-    deliverable: "Direct access to peers & pilot team",
-    icon: (
-      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1.1-4.3A8.5 8.5 0 1 1 21 11.5Z" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    bullets: [
+      {
+        lead: "A focused room of Tanzanian action-takers.",
+        rest: "Stop trying to figure out ecommerce alone from random YouTube videos made for US/UK markets.",
+      },
+      {
+        lead: "Local answers to local questions.",
+        rest: "Discuss Tanzanian buyer behavior, pricing in TZS, mobile money flows, and delivery expectations with people building in the same market.",
+      },
+      {
+        lead: "Direct access to updates & pilot check-ins.",
+        rest: "Get timely support when you hit a question instead of getting stuck for weeks.",
+      },
+    ],
   },
   {
-    n: "03",
-    title: "Free Dropshipping Training",
-    body: "Learn the exact local playbook—how to pick winning products for Tanzanian buyers, set profitable margins, sell on Instagram, TikTok, WhatsApp, Shopify, or WooCommerce without holding stock, and handle customer orders smoothly.",
-    deliverable: "Complete Tanzania selling playbook",
-    icon: (
-      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="M12 4 3 8.5 12 13l9-4.5L12 4Z" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M6 10.5V16c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    step: "STEP 03",
+    tag: "Free Training",
+    title: "Complete the Free Tanzania Dropshipping Training",
+    bullets: [
+      {
+        lead: "Pick winning products Tanzanian buyers actually want.",
+        rest: "Learn how to spot everyday problem-solving products with healthy local margins—not random gimmicks.",
+      },
+      {
+        lead: "Price properly for real profit.",
+        rest: "Calculate China factory cost, air freight, local delivery, and your net margin before you post a single item.",
+      },
+      {
+        lead: "Sell without needing a fancy website first.",
+        rest: "Start on Instagram, TikTok, WhatsApp Business, or Jumia—or connect Shopify or WooCommerce if you already have a store.",
+      },
+    ],
   },
   {
-    n: "04",
-    title: "Personal 1-on-1 Coaching",
-    body: "We don't leave you guessing with generic videos. We coach you 1-on-1 so you take your first real step—choosing your product, setting up your selling channel, and preparing your first real order.",
-    deliverable: "Your product & sales channel live",
-    icon: (
-      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="9" cy="8" r="3.2" />
-        <path d="M3.5 19a5.5 5.5 0 0 1 11 0" strokeLinecap="round" />
-        <path d="M15.5 10.5a2.5 2.5 0 1 0 0-5M17 19a4.5 4.5 0 0 0-2.5-4" strokeLinecap="round" />
-      </svg>
-    ),
+    step: "STEP 04",
+    tag: "1-on-1",
+    title: "Personal 1-on-1 Coaching to Take Your First Real Step",
+    bullets: [
+      {
+        lead: "You don't just watch lessons—you take action.",
+        rest: "Dr Boaz Mkumbo MD works with pilot members 1-on-1 to turn theory into a real product offer and live sales channel.",
+      },
+      {
+        lead: "Fix the exact bottleneck holding you back.",
+        rest: "Get direct feedback on your product choice, pricing, content angle, and customer trust flow before you spend time going in circles.",
+      },
+      {
+        lead: "Built for real momentum.",
+        rest: "Our goal is simple: help you move from 'thinking about dropshipping' to handling real customer inquiries and orders.",
+      },
+    ],
   },
   {
-    n: "05",
+    step: "STEP 05",
+    tag: "Live Test",
     title: "Test Revon Global's China → Tanzania Supply Chain",
-    body: "Use revonglobal.com to source from verified China factories, inspect quality-check photos before items ship, pay factory + shipping from your wallet (mobile money, bank, or card) only after your customer pays you, and ship via China → Tanzania air freight with tracking.",
-    deliverable: "Verified factory sourcing & tracked air freight",
-    icon: (
-      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M12 12 20.5 7.5M12 12v9M12 12 3.5 7.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    bullets: [
+      {
+        lead: "Source directly from verified China factories on revonglobal.com.",
+        rest: "Skip sketchy middlemen and see real quality-check photos of your product before dispatch.",
+      },
+      {
+        lead: "Fund your wallet the Tanzanian way.",
+        rest: "Top up your Revon Global wallet using mobile money, bank transfer, or card—only after your customer has paid you.",
+      },
+      {
+        lead: "Tracked air freight from China to Tanzania.",
+        rest: "Follow every parcel with clear tracking updates so you build long-term trust with repeat local buyers.",
+      },
+    ],
   },
   {
-    n: "06",
-    title: "Get Results & Share Your Honest Review",
-    body: "Once you test Revon Global and see real progress, share an honest review or testimonial of your experience to help fellow Tanzanian and East African sellers trust the platform.",
-    deliverable: "Your honest story as East Africa expands",
-    icon: (
-      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    step: "STEP 06",
+    tag: "Honest Review",
+    title: "Get Real Results & Share Your Honest Review",
+    bullets: [
+      {
+        lead: "No fake praise—only real experience.",
+        rest: "Once you have gone through the training, coaching, and tested Revon Global on real fulfillment, share your honest review.",
+      },
+      {
+        lead: "Help us build real East African proof.",
+        rest: "Your candid feedback improves the platform and shows other Tanzanian entrepreneurs what is genuinely possible.",
+      },
+      {
+        lead: "Keep everything you built.",
+        rest: "Your store, your customers, your supplier workflow, and your profits stay 100% yours.",
+      },
+    ],
   },
 ];
 
-const orderFlowStages = [
+const BENEFITS = [
   {
-    n: "01",
-    title: "Customer pays you first",
-    body: "Your buyer orders and pays you on Instagram, WhatsApp, TikTok, or your online store—at your retail price.",
+    title: "Zero capital trapped in dead stock.",
+    body: "Test products with real Tanzanian buyers first. You only order from China after a customer pays you.",
   },
   {
-    n: "02",
-    title: "You order on Revon Global",
-    body: "You place the order on revonglobal.com and pay only the factory price + shipping from your wallet via mobile money, bank, or card.",
+    title: "Sell where Tanzanians already buy.",
+    body: "No website required to start—sell on Instagram, TikTok, WhatsApp, or Jumia, or plug into Shopify & WooCommerce.",
   },
   {
-    n: "03",
-    title: "Verified factory + QC photos",
-    body: "Revon buys directly from a verified China factory and sends you quality-check photos so you inspect the item before dispatch.",
+    title: "Quality-check photos before shipping.",
+    body: "See real QC photos from verified China factories before your customer's order gets on a plane.",
   },
   {
-    n: "04",
-    title: "China → Tanzania air freight",
-    body: "Your parcel ships from China to Tanzania via air freight with live tracking every step of the way.",
+    title: "Built for Tanzanian payment rails.",
+    body: "Top up your Revon Global wallet via mobile money, bank transfer, or card—no foreign bank workarounds.",
   },
   {
-    n: "05",
-    title: "Parcel delivered, profit kept",
-    body: "Your customer receives their order, you keep your profit margin, and you are never stuck with unsold inventory.",
+    title: "Tracked China → Tanzania air freight.",
+    body: "Clear parcel tracking from dispatch to arrival so your buyers stay informed and come back for more.",
+  },
+  {
+    title: "A real ecommerce skill you keep.",
+    body: "Learn the workflow once with 1-on-1 guidance, then repeat it across new winning products on your own.",
   },
 ];
 
-const channels = ["Instagram", "WhatsApp", "TikTok", "Shopify", "WooCommerce", "Jumia"];
-const tzCities = ["Dar es Salaam", "Arusha", "Mwanza", "Dodoma", "Zanzibar", "Nationwide TZ"];
-
-const builtForYou = [
-  "You are based in Tanzania (Dar es Salaam, Arusha, Mwanza, Dodoma, Zanzibar, or anywhere nationwide).",
-  "You want to start or grow an online business without risking bulk stock capital or warehouse rent.",
-  "You sell—or want to start selling—on Instagram, TikTok, WhatsApp, Shopify, WooCommerce, or Jumia.",
-  "You are ready to follow the steps, test real products, and share an honest review once you get results.",
+const STACK_ITEMS = [
+  {
+    title: "Complete Tanzania Dropshipping Training",
+    badge: "Main Program",
+    desc: "Step-by-step playbook covering product selection for Tanzania, profit pricing, and selling on Instagram, TikTok, WhatsApp, Jumia, Shopify, or WooCommerce.",
+    price: "FREE ($0)",
+    featured: true,
+  },
+  {
+    title: "Private Tanzania WhatsApp Community",
+    badge: null,
+    desc: "Direct access to our pilot WhatsApp group with Tanzanian sellers sharing progress, asking questions, and solving real order bottlenecks together.",
+    price: "FREE ($0)",
+    featured: false,
+  },
+  {
+    title: "Personal 1-on-1 Coaching With Dr Boaz Mkumbo MD",
+    badge: "Pilot Exclusive",
+    desc: "Hands-on 1-on-1 guidance to help you pick your niche, set up your selling channel, and take your first real step without getting stuck.",
+    price: "FREE ($0)",
+    featured: false,
+  },
+  {
+    title: "Revon Global (revonglobal.com) Platform Walkthrough",
+    badge: null,
+    desc: "Full guided setup of your Revon Global account: China factory sourcing, QC photo verification, wallet top-ups (mobile money/bank/card), and tracked air freight.",
+    price: "FREE ($0)",
+    featured: false,
+  },
+  {
+    title: "China → Tanzania Order & Margin Checklist",
+    badge: null,
+    desc: "Practical checklist for calculating landed cost, setting retail prices in TZS, communicating delivery timelines clearly, and protecting customer trust.",
+    price: "FREE ($0)",
+    featured: false,
+  },
 ];
 
-const notForYou = [
-  "You are looking for overnight get-rich-quick promises without putting in real effort.",
-  "You are currently based outside Tanzania (other East African countries open right after this pilot).",
-  "You are not willing to test the workflow step by step or communicate with your coach.",
+const FOR_YOU = [
+  "You live in Tanzania and want to build a real online income without locking capital into upfront inventory",
+  "You are willing to sell on Instagram, TikTok, WhatsApp, Jumia, Shopify, or WooCommerce—even starting from your phone",
+  "You want step-by-step guidance and 1-on-1 coaching instead of guessing from disconnected tutorials",
+  "You are ready to actually test revonglobal.com on real China → Tanzania orders",
+  "You are happy to share an honest review once you experience real results",
 ];
 
-export default function Home() {
+const NOT_FOR_YOU = [
+  "You are looking for a magic button or passive 'get rich quick' scheme with zero effort",
+  "You are not willing to post products, reply to customer inquiries, or follow simple coaching steps",
+  "You want someone else to build and run your business while you sit back and watch",
+  "You are outside Tanzania or not open to giving honest feedback after testing the platform",
+];
+
+const FAQS: FaqItem[] = [
+  {
+    q: "Is this pilot genuinely 100% free? What is the catch?",
+    a: "Yes—100% free ($0) for training, the private Tanzania WhatsApp community, and 1-on-1 coaching. There is no hidden course fee. Here is the honest deal: we are growing Revon Global (revonglobal.com) across Tanzania and East Africa. Instead of paying for hype ads, Dr Boaz Mkumbo MD is investing time to coach pilot sellers directly so you can test Revon Global's China → Tanzania fulfillment and share an honest review when you get real results.",
+  },
+  {
+    q: "How much capital do I need to start?",
+    a: "You do not need capital to buy upfront bulk stock. Because dropshipping lets you collect payment from your customer first, you only fund your Revon Global wallet to pay the factory and air freight after an order comes in. You just need a smartphone, internet access, and consistent effort to market your products.",
+  },
+  {
+    q: "Do I need a website, or can I sell on Instagram, WhatsApp, TikTok, or Jumia?",
+    a: "You do not need a website to start. Most Tanzanian buyers already shop on Instagram, TikTok, WhatsApp, and Jumia, and our training walks you through selling cleanly on those channels first. If you already run a Shopify or WooCommerce store—or want to build one later—Revon Global supports that too.",
+  },
+  {
+    q: "How do payments work in Tanzania?",
+    a: "Your customers pay you directly using the local methods they already trust. When you place the order on revonglobal.com, you top up your Revon Global wallet via mobile money, bank transfer, or card. No complicated foreign bank setup required.",
+  },
+  {
+    q: "How do I know the product from China is good quality before it ships?",
+    a: "Revon Global sources through verified China factories and provides quality-check (QC) photos before dispatch. You can confirm the item matches what your customer ordered before it boards China → Tanzania air freight with tracking.",
+  },
+  {
+    q: "I'm a complete beginner. Will I be able to keep up?",
+    a: "Yes. The pilot is built specifically as a step-by-step breakdown—from choosing a product and pricing it for Tanzania, to posting your offer, taking your first order, and fulfilling through Revon Global. You also have the private Tanzania WhatsApp community and 1-on-1 coaching so you are never left guessing.",
+  },
+  {
+    q: "Who is leading this pilot?",
+    a: "The Tanzania pilot is led by Dr Boaz Mkumbo MD in partnership with Revon Global (revonglobal.com). Our focus is practical, transparent execution—helping Tanzanian sellers build real ecommerce businesses backed by a reliable China → Tanzania supply chain.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <>
-      {/* Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <a
-            href="https://revonglobal.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2.5"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-dark text-white shadow-xs">
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z" strokeLinejoin="round" />
-                <path d="M12 12 20 8.5M12 12v8M12 12 4 8.5" strokeLinejoin="round" />
-              </svg>
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="text-[15px] font-bold tracking-tight text-ink">Revon Global</span>
-              <span className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
+    <main className="bg-white text-[#111]">
+      {/* Top Announcement Bar */}
+      <div className="bg-[#111] px-4 py-2.5 text-center text-[12.5px] font-bold tracking-wide text-white sm:text-[13px]">
+        TANZANIA PILOT · 100% FREE TRAINING &amp; 1-ON-1 COACHING · LIMITED PILOT COHORT ·{" "}
+        <a
+          href="#apply"
+          className="text-[#e0a83a] underline decoration-[#e0a83a] underline-offset-2 hover:text-[#e8b54f]"
+        >
+          Apply free below
+        </a>
+      </div>
+
+      {/* Minimal Crisp Header */}
+      <header className="sticky top-0 z-40 border-b border-[#f1f1f1] bg-white/95 px-4 py-3 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
+          <a href="#" className="inline-flex items-center gap-2.5">
+            <svg viewBox="0 0 64 64" className="h-8 w-8 shrink-0" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#111111" />
+              <path
+                d="M19 46V18h14.5c6.9 0 11.5 3.8 11.5 9.7 0 4.5-2.6 7.7-6.9 8.9L46 46h-8.4l-6.8-8.3H26V46h-7Zm7-14.2h6.8c3.2 0 5.1-1.5 5.1-4.1s-1.9-4-5.1-4H26v8.1Z"
+                fill="#FFFFFF"
+              />
+              <circle cx="47" cy="46" r="4.5" fill="#e0a83a" />
+            </svg>
+            <div className="leading-tight">
+              <span className="block text-[15px] font-extrabold tracking-tight text-[#111]">
+                Revon Global
+              </span>
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#8a8a8a]">
                 Tanzania Pilot
               </span>
-            </span>
+            </div>
           </a>
 
-          <nav aria-label="Section navigation" className="hidden items-center gap-7 text-sm font-medium text-ink-soft md:flex">
-            <a href="#why-free" className="transition hover:text-ink">
-              Why Free
+          <nav className="hidden items-center gap-6 text-[13.5px] font-bold text-[#555] md:flex">
+            <a href="#how-it-works" className="transition hover:text-[#111]">
+              How It Works
             </a>
-            <a href="#how-it-works" className="transition hover:text-ink">
-              6-Step Plan
+            <a href="#roadmap" className="transition hover:text-[#111]">
+              6-Step Breakdown
             </a>
-            <a href="#order-flow" className="transition hover:text-ink">
-              Order Flow
+            <a href="#offer" className="transition hover:text-[#111]">
+              What You Get
             </a>
-            <a href="#faq" className="transition hover:text-ink">
+            <a href="#faq" className="transition hover:text-[#111]">
               FAQ
             </a>
           </nav>
 
           <a
             href="#apply"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-accent-dark px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-accent"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#e0a83a] px-4 py-2 text-[13px] font-extrabold text-[#241804] transition hover:bg-[#e8b54f]"
           >
-            Apply Free
+            Join Free Pilot
             <span aria-hidden="true">→</span>
           </a>
         </div>
       </header>
 
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-accent-tint/55 via-paper to-paper">
-          <div
-            className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-accent/8 blur-3xl"
-            aria-hidden="true"
-          />
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:py-20">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-surface px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-dark shadow-2xs sm:text-xs">
-                <span className="h-2 w-2 rounded-full bg-accent-bright" aria-hidden="true" />
-                Tanzania Pilot · 100% Free Training &amp; Coaching
-              </p>
+      {/* SECTION 1: HERO */}
+      <section className="bg-white px-4 pb-16 pt-8 sm:pb-20 sm:pt-14">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#e5e1d8] bg-[#f6f4ef] px-4 py-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#e0a83a]" />
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#111]">
+              Led by Dr Boaz Mkumbo MD · Backed by revonglobal.com
+            </span>
+          </div>
 
-              <h1 className="mt-6 font-serif text-[2.2rem] font-medium leading-[1.1] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.35rem]">
-                Start dropshipping in Tanzania with zero upfront stock—guided step by step for free.
-              </h1>
+          <h1 className="mt-5 text-balance text-[30px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#111] sm:mt-6 sm:text-[54px]">
+            Start Dropshipping in Tanzania With Zero Upfront Stock,{" "}
+            <span className={HIGHLIGHT}>Guided Step by Step for Free</span>
+          </h1>
 
-              <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-ink-soft sm:text-[17px]">
-                Join Dr Boaz Mkumbo MD&apos;s personal Tanzania pilot, backed by{" "}
-                <a
-                  href="https://revonglobal.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-accent-dark underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-                >
-                  Revon Global
-                </a>
-                . Learn how to sell online across Tanzania while Revon handles verified China factory sourcing,
-                quality-check photos, and tracked China → Tanzania air freight.
-              </p>
+          <p className="mx-auto mt-4 max-w-2xl text-balance text-[16.5px] leading-snug text-[#555] sm:mt-5 sm:text-[19px] sm:leading-relaxed">
+            <b className="font-extrabold text-[#111]">Just your phone, your effort, and a real supply chain.</b> No
+            capital trapped in inventory, no fake gurus,{" "}
+            <i className="text-[#333]">no course fee—100% free during our Tanzania pilot.</i>
+          </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href="#apply"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-dark px-6 py-3.5 text-[15px] font-semibold text-white shadow-sm transition hover:bg-accent"
-                >
-                  Apply for the Free Pilot
-                  <span aria-hidden="true">→</span>
-                </a>
-                <a
-                  href="#how-it-works"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface px-6 py-3.5 text-[15px] font-semibold text-ink transition hover:border-accent/50 hover:bg-accent-tint/40"
-                >
-                  See the 6-Step Plan
-                </a>
+          <ul className="mx-auto mt-6 grid max-w-xl gap-2.5 text-left text-[15px] font-semibold text-[#333] sm:text-[15.5px]">
+            <li className="flex gap-2.5">
+              <span className="font-black text-[#111]">✓</span>
+              <span>
+                <b className="font-extrabold text-[#111]">Free dropshipping training + private Tanzania WhatsApp community</b>{" "}
+                for Instagram, TikTok, WhatsApp, Jumia, Shopify &amp; WooCommerce
+              </span>
+            </li>
+            <li className="flex gap-2.5">
+              <span className="font-black text-[#111]">✓</span>
+              <span>
+                <b className="font-extrabold text-[#111]">Personal 1-on-1 coaching</b> with Dr Boaz Mkumbo MD so you
+                take your first real step instead of getting stuck alone
+              </span>
+            </li>
+            <li className="flex gap-2.5">
+              <span className="font-black text-[#111]">✓</span>
+              <span>
+                <b className="font-extrabold text-[#111]">China → Tanzania factory fulfillment</b> via{" "}
+                <span className="font-extrabold text-[#111]">revonglobal.com</span> with QC photos, mobile
+                money/bank/card wallet, and tracked air freight
+              </span>
+            </li>
+          </ul>
+
+          <div className="mt-8 flex flex-col items-center">
+            <a href="#apply" className={CTA_BTN}>
+              <span>JOIN THE FREE TANZANIA PILOT</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <p className="mt-3 text-[13px] font-bold text-[#8a8a8a]">
+              100% Free ($0) · Zero Stock Needed · Tanzania Sellers Only
+            </p>
+          </div>
+        </div>
+
+        {/* Centerpiece Visual Showcase Frame (VSL-style high-impact walkthrough box) */}
+        <div id="how-it-works" className="mx-auto mt-12 max-w-4xl sm:mt-14">
+          <div className="overflow-hidden rounded-3xl border-2 border-[#111] bg-[#111] text-white shadow-[0_28px_60px_-24px_rgba(0,0,0,0.4)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-5 py-3.5 sm:px-7">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#e0a83a]" />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-white/90">
+                  Visual Order Breakdown · China → Tanzania
+                </span>
+              </div>
+              <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-bold text-[#e0a83a]">
+                Powered by revonglobal.com
+              </span>
+            </div>
+
+            <div className="p-5 sm:p-8">
+              <div className="text-center">
+                <p className="text-[19px] font-extrabold tracking-tight text-white sm:text-[24px]">
+                  How One Tanzania Dropshipping Order Moves —{" "}
+                  <span className="text-[#e0a83a]">Without Buying Stock First</span>
+                </p>
+                <p className="mx-auto mt-1.5 max-w-2xl text-[14px] text-white/70 sm:text-[15px]">
+                  Every step from your customer&apos;s WhatsApp or Instagram message to tracked air freight arriving in
+                  Tanzania.
+                </p>
               </div>
 
-              {/* Trust Strip */}
-              <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-line pt-6 text-sm text-ink-soft sm:flex sm:flex-wrap sm:gap-x-6">
-                {trustItems.map((item) => (
-                  <li key={item} className="flex items-center gap-2 font-medium text-ink">
-                    <span
-                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-tint text-accent-dark"
-                      aria-hidden="true"
-                    >
-                      <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2">
-                        <path d="M3.5 8.5 6.5 11.5 12.5 5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                    <span>{item}</span>
-                  </li>
+              <div className="mt-6 grid gap-3 sm:grid-cols-5">
+                {ORDER_STAGES.map((stage) => (
+                  <div
+                    key={stage.num}
+                    className="flex flex-col rounded-2xl border border-white/12 bg-white/[0.04] p-4 transition hover:border-[#e0a83a]/60 hover:bg-white/[0.07]"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-bold text-[#e0a83a]">{stage.num}</span>
+                      <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/80">
+                        {stage.label}
+                      </span>
+                    </div>
+                    <p className="mt-3 text-[13.5px] font-extrabold leading-snug text-white">{stage.title}</p>
+                    <p className="mt-2 text-[12px] leading-relaxed text-white/65">{stage.detail}</p>
+                  </div>
                 ))}
+              </div>
+            </div>
+          </div>
+          <p className="mt-3 text-center text-[13px] font-semibold text-[#8a8a8a]">
+            Real workflow on revonglobal.com — no bulk inventory, no blind shipping, no foreign bank hurdles.
+          </p>
+        </div>
+      </section>
+
+      {/* SECTION 2: FOUNDER STORY — DR BOAZ MKUMBO MD & REVON GLOBAL */}
+      <section className="bg-[#f6f4ef] px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-balance text-center text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#111] sm:text-[42px]">
+            Meet Your Host — Dr Boaz Mkumbo MD &amp;{" "}
+            <span className={HIGHLIGHT}>Revon Global</span>
+          </h2>
+
+          <div className="mt-8 rounded-3xl border border-[#e5e1d8] bg-white p-6 sm:p-10">
+            <div className="flex flex-wrap items-center gap-4 border-b border-[#ececec] pb-6">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#111] text-[22px] font-extrabold tracking-tight text-[#e0a83a]">
+                BM
+              </div>
+              <div>
+                <p className="text-[20px] font-extrabold tracking-tight text-[#111]">Dr Boaz Mkumbo MD</p>
+                <p className="text-[14px] font-bold text-[#555]">
+                  Founder &amp; Host · Revon Global Tanzania Pilot
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 space-y-4 text-[16.5px] leading-relaxed text-[#333] sm:text-[17px]">
+              <p>
+                <b className="font-extrabold text-[#111]">I&apos;m Dr Boaz Mkumbo MD.</b>
+              </p>
+              <p>
+                Across Tanzania, thousands of smart, hardworking people want to build an ecommerce business—but they hit
+                the exact same wall: <b className="font-extrabold text-[#111]">you either risk millions of shillings buying stock upfront</b>{" "}
+                that might not sell, or you try foreign dropshipping apps that weren&apos;t built for Tanzanian mobile
+                money, local buyers, or reliable China → Tanzania air freight.
+              </p>
+              <p>
+                That is why we built <b className="font-extrabold text-[#111]">Revon Global (revonglobal.com)</b>—a
+                direct China → Tanzania sourcing and fulfillment platform where verified factories send you
+                quality-check photos before dispatch, you fund orders via mobile money, bank, or card only after your
+                customer pays, and every parcel ships by tracked air freight.
+              </p>
+              <p>
+                Right now, we are opening our <b className="font-extrabold text-[#111]">Free Tanzania Pilot</b>. I am
+                personally guiding pilot members through the training, our private Tanzania WhatsApp community, and
+                1-on-1 coaching at <b className="font-extrabold text-[#111]">$0 cost</b>—so you can test the real
+                system, build real momentum, and share an honest review when it works for you.
+              </p>
+            </div>
+
+            <div className="mt-7 grid gap-3 border-t border-[#ececec] pt-6 sm:grid-cols-3">
+              <div className="rounded-2xl bg-[#f6f4ef] p-4">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#8a8a8a]">Sourcing</p>
+                <p className="mt-1 text-[14.5px] font-extrabold text-[#111]">Verified China Factories + QC Photos</p>
+              </div>
+              <div className="rounded-2xl bg-[#f6f4ef] p-4">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#8a8a8a]">Payments</p>
+                <p className="mt-1 text-[14.5px] font-extrabold text-[#111]">Mobile Money, Bank &amp; Card Wallet</p>
+              </div>
+              <div className="rounded-2xl bg-[#f6f4ef] p-4">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#8a8a8a]">Fulfillment</p>
+                <p className="mt-1 text-[14.5px] font-extrabold text-[#111]">Tracked China → TZ Air Freight</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: OLD WAY VS REVON GLOBAL WAY */}
+      <section className="bg-white px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-balance text-center text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#111] sm:text-[42px]">
+            Why Most People Fail at Dropshipping in Tanzania vs.{" "}
+            <span className={HIGHLIGHT}>The Revon Global Way</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-[16.5px] leading-relaxed text-[#555]">
+            <b className="text-[#111]">You don&apos;t have a motivation problem.</b> You have a supply-chain and guidance
+            problem. Here is what changes inside the pilot.
+          </p>
+
+          <div className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">
+            {/* The Old Way */}
+            <div className="rounded-3xl border border-[#ececec] bg-[#f6f4ef] p-6 sm:p-7">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a8a8a]">
+                The Old Way
+              </p>
+              <h3 className="mt-1.5 text-[20px] font-extrabold tracking-tight text-[#111]">
+                Why Most Tanzanian Beginners Stay Stuck
+              </h3>
+              <ul className="mt-5 space-y-3.5 text-[15px] leading-snug text-[#444]">
+                <li className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e5e1d8] text-[12px] font-black text-[#555]">
+                    ✕
+                  </span>
+                  <span>
+                    <b className="font-extrabold text-[#111]">Buying bulk stock upfront</b> and hoping customers buy it
+                    before your cash runs dry
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e5e1d8] text-[12px] font-black text-[#555]">
+                    ✕
+                  </span>
+                  <span>
+                    <b className="font-extrabold text-[#111]">Blind shipping from unknown agents</b> with zero quality
+                    checks and angry customers
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e5e1d8] text-[12px] font-black text-[#555]">
+                    ✕
+                  </span>
+                  <span>
+                    <b className="font-extrabold text-[#111]">Foreign platforms</b> built for US credit cards, not
+                    Tanzanian mobile money or local buyers
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e5e1d8] text-[12px] font-black text-[#555]">
+                    ✕
+                  </span>
+                  <span>
+                    <b className="font-extrabold text-[#111]">Overpriced pre-recorded courses</b> that take your money
+                    and leave you alone with zero 1-on-1 help
+                  </span>
+                </li>
               </ul>
             </div>
 
-            {/* Visual Pilot Snapshot Card */}
-            <div className="relative">
-              <div className="overflow-hidden rounded-2xl border border-obsidian-line bg-obsidian p-5 text-white shadow-xl sm:p-6">
-                <div className="flex items-center justify-between gap-3 border-b border-obsidian-line pb-4">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-bright">
-                      Pilot Workflow Preview
-                    </p>
-                    <h2 className="mt-1 text-base font-semibold text-white sm:text-lg">
-                      How One Order Works in Tanzania
-                    </h2>
-                  </div>
-                  <span className="rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
-                    CN → TZ Air
+            {/* The Revon Global Way */}
+            <div className="rounded-3xl border-2 border-[#111] bg-white p-6 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.28)] sm:p-7">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#a46a30]">
+                The Revon Global Way
+              </p>
+              <h3 className="mt-1.5 text-[20px] font-extrabold tracking-tight text-[#111]">
+                Built Specifically for Tanzanian Sellers
+              </h3>
+              <ul className="mt-5 space-y-3.5 text-[15px] leading-snug text-[#333]">
+                <li className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111] text-[12px] font-black text-[#e0a83a]">
+                    ✓
                   </span>
-                </div>
-
-                <ol className="mt-4 space-y-3">
-                  {heroOrderPreview.map((row) => (
-                    <li
-                      key={row.step}
-                      className="flex items-start gap-3.5 rounded-xl border border-obsidian-line bg-obsidian-card p-3.5"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-dark/80 font-mono text-xs font-bold text-emerald-200">
-                        {row.step}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-sm font-semibold text-white">{row.label}</p>
-                          <span className="rounded-md bg-white/5 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
-                            {row.badge}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs leading-relaxed text-zinc-400">{row.detail}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/20 bg-emerald-950/50 px-4 py-3 text-xs text-emerald-100">
-                  <span className="font-medium">Zero upfront inventory · Backed by revonglobal.com</span>
-                  <a href="#order-flow" className="font-semibold text-emerald-300 hover:underline">
-                    Full flow ↓
-                  </a>
-                </div>
-              </div>
+                  <span>
+                    <b className="font-extrabold text-[#111]">Zero upfront stock required</b> — you collect payment from
+                    your buyer first, then fulfill
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111] text-[12px] font-black text-[#e0a83a]">
+                    ✓
+                  </span>
+                  <span>
+                    <b className="font-extrabold text-[#111]">Real China factory QC photos</b> before dispatch + tracked
+                    air freight to Tanzania
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111] text-[12px] font-black text-[#e0a83a]">
+                    ✓
+                  </span>
+                  <span>
+                    <b className="font-extrabold text-[#111]">Mobile money, bank, or card wallet</b> on revonglobal.com
+                    — sell on IG, TikTok, WhatsApp, Jumia, or your store
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111] text-[12px] font-black text-[#e0a83a]">
+                    ✓
+                  </span>
+                  <span>
+                    <b className="font-extrabold text-[#111]">100% Free Training + WhatsApp Community + 1-on-1 Coaching</b>{" "}
+                    so you actually launch and fulfill real orders
+                  </span>
+                </li>
+              </ul>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Why It's 100% Free — The Honest Deal */}
-        <section id="why-free" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <div className="overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-xs sm:p-10 lg:p-12">
-            <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                  Why It&apos;s 100% Free · The Honest Deal
-                </p>
-                <h2 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">
-                  No paid course. No hidden upsell. Just real results and an honest review.
-                </h2>
-                <p className="mt-4 text-[15px] leading-relaxed text-ink-soft sm:text-base">
-                  Most online programs charge upfront before you ever sell a single product. Dr Boaz Mkumbo MD is doing
-                  the exact opposite for this Tanzania pilot: we train you and coach you 1-on-1 for free so you can
-                  test{" "}
-                  <a
-                    href="https://revonglobal.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-accent-dark underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-                  >
-                    revonglobal.com
-                  </a>{" "}
-                  on real orders in Tanzania.
-                </p>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink-soft sm:text-base">
-                  Our only ask is simple: once you see real results, share an honest review of your experience so more
-                  Tanzanian and East African sellers can trust the platform.
-                </p>
-              </div>
+      {/* SECTION 4: THE 6-STEP BREAKDOWN (100KADCHALLENGE TIMELINE RUN-SHEET STYLE) */}
+      <section id="roadmap" className="bg-[#f6f4ef] px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-balance text-center text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#111] sm:text-[42px]">
+            Your Complete <span className={HIGHLIGHT}>6-Step Breakdown</span> From Free Application to Real Fulfilled
+            Orders
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-center text-[17px] leading-relaxed text-[#555]">
+            <b className="text-[#111]">No vague theory. No guesswork.</b> Here is the exact step-by-step path we walk you
+            through inside the Free Tanzania Pilot—<i>from your first 60-second signup to your first real customer results.</i>
+          </p>
 
-              <div className="grid gap-4">
-                <div className="rounded-2xl border border-line bg-paper p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">01 · Zero Course Fees</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-                    Training, private Tanzania WhatsApp community, and personal 1-on-1 coaching are 100% free during the
-                    pilot.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-line bg-paper p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                    02 · Test Real Fulfillment
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-                    You only pay factory + shipping on Revon Global after a customer pays you—never for bulk stock you
-                    might not sell.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-line bg-paper p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                    03 · Honest Review After Results
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-                    When it works for you, your authentic review helps Revon Global expand across Tanzania and East
-                    Africa.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Full 6-Step Customer Journey Breakdown */}
-        <section id="how-it-works" className="scroll-mt-20 border-y border-line bg-surface-muted/70 py-16 sm:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                Step-by-Step Breakdown
-              </p>
-              <h2 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">
-                Your 6-step path from zero stock to fulfilling real orders in Tanzania.
-              </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-ink-soft sm:text-base">
-                No guesswork. Here is the exact journey we walk through with you—from your 60-second application to
-                your first tracked China → Tanzania order.
+          <div className="mx-auto mt-10 max-w-4xl">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[#111] bg-white px-5 py-3.5 text-[#111] sm:px-6">
+              <p className="text-[15px] font-extrabold">The Tanzania Pilot Run Sheet</p>
+              <p className="font-mono text-[12px] font-bold uppercase tracking-wider text-[#555]">
+                6 Steps · 100% Free · Guided 1-on-1
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {journeySteps.map((step) => (
-                <article
-                  key={step.n}
-                  className="flex flex-col rounded-2xl border border-line bg-surface p-6 shadow-2xs transition hover:border-accent/40 hover:shadow-md"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-accent-tint px-3 py-1 font-mono text-xs font-bold text-accent-dark">
-                      STEP {step.n}
-                    </span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-paper text-accent-dark">
-                      {step.icon}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-5 text-lg font-semibold leading-snug text-ink">{step.title}</h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-ink-soft">{step.body}</p>
-
-                  <div className="mt-5 border-t border-line pt-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                      What you get
-                    </p>
-                    <p className="mt-1 text-xs font-semibold text-accent-dark">{step.deliverable}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-accent/20 bg-accent-tint/70 p-6 sm:flex-row sm:items-center">
-              <div>
-                <p className="text-base font-semibold text-ink">Ready to start at Step 01?</p>
-                <p className="mt-1 text-sm text-ink-soft">
-                  Apply in under a minute and we&apos;ll send your Tanzania pilot onboarding details.
-                </p>
-              </div>
-              <a
-                href="#apply"
-                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent-dark px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent"
-              >
-                Start Step 01 Now
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* How One Order Actually Works in Tanzania — Visual 5-Stage Dark Flow */}
-        <section id="order-flow" className="scroll-mt-20 bg-obsidian py-16 text-white sm:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-bright">
-                Money &amp; Parcel Flow
-              </p>
-              <h2 className="mt-3 font-serif text-3xl leading-tight text-white sm:text-4xl">
-                How one order actually moves from China to your customer in Tanzania.
-              </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-zinc-300 sm:text-base">
-                You collect payment first, verify quality with real photos before dispatch, and let Revon Global handle
-                factory sourcing and China → Tanzania air freight.
-              </p>
-            </div>
-
-            <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-              {orderFlowStages.map((stage) => (
+            <ol className="relative space-y-4 before:absolute before:bottom-6 before:left-[31px] before:top-6 before:w-0.5 before:bg-[#e5e1d8] sm:before:left-[47px]">
+              {STEPS.map((item) => (
                 <li
-                  key={stage.n}
-                  className="relative flex flex-col rounded-2xl border border-obsidian-line bg-obsidian-card p-5"
+                  key={item.step}
+                  className="relative grid grid-cols-[64px_1fr] gap-3 sm:grid-cols-[96px_1fr] sm:gap-5"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-dark font-mono text-xs font-bold text-emerald-200">
-                      {stage.n}
+                  <div className="relative z-10 flex flex-col items-center">
+                    <span className="rounded-xl bg-[#111] px-2 py-1.5 text-center font-mono text-[11px] font-black leading-none text-white sm:px-3 sm:py-2 sm:text-[13px]">
+                      {item.step}
                     </span>
-                    <span className="text-xs font-medium text-emerald-400/70" aria-hidden="true">
-                      Stage {Number(stage.n)}/5
+                    <span className="mt-1.5 rounded-full border border-[#e5e1d8] bg-white px-2 py-0.5 text-[10px] font-bold text-[#555] sm:text-[11px]">
+                      {item.tag}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-[15px] font-semibold leading-snug text-white">{stage.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{stage.body}</p>
+
+                  <div className="rounded-2xl border border-[#ececec] bg-white p-5 sm:p-6">
+                    <h3 className="text-[19px] font-extrabold tracking-tight text-[#111] sm:text-[21px]">
+                      {item.title}
+                    </h3>
+                    <ul className="mt-3.5 space-y-2.5">
+                      {item.bullets.map((b) => (
+                        <li
+                          key={b.lead}
+                          className="flex gap-2.5 text-[15px] leading-snug text-[#444] sm:text-[15.5px]"
+                        >
+                          <span className="mt-0.5 shrink-0 font-black text-[#111]">→</span>
+                          <span>
+                            <b className="font-extrabold text-[#111]">{b.lead}</b> {b.rest}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </li>
               ))}
             </ol>
 
-            {/* Channels & Tanzania Reach Strip */}
-            <div className="mt-10 grid gap-4 rounded-2xl border border-obsidian-line bg-obsidian-card p-5 sm:p-6 md:grid-cols-2">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-zinc-400">
-                  Works with your selling channel
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {channels.map((ch) => (
-                    <span
-                      key={ch}
-                      className="rounded-lg border border-obsidian-line bg-obsidian px-3 py-1.5 text-xs font-medium text-zinc-200"
-                    >
-                      {ch}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-zinc-400">
-                  Built for sellers across Tanzania
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {tzCities.map((city) => (
-                    <span
-                      key={city}
-                      className="rounded-lg border border-emerald-500/20 bg-emerald-950/40 px-3 py-1.5 text-xs font-medium text-emerald-200"
-                    >
-                      {city}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            <div className="mt-10 text-center">
+              <a href="#apply" className={CTA_BTN}>
+                <span>START STEP 01 — APPLY FREE NOW</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Who This Pilot Is For / Not For */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Is This Right For You?</p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">
-              Clear expectations before you apply.
+      {/* SECTION 5: 6-CARD BENEFIT GRID */}
+      <section className="bg-white px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-balance text-center text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#111] sm:text-[42px]">
+            Stop Waiting for Huge Capital and Build a Real{" "}
+            <span className={HIGHLIGHT}>Tanzania Ecommerce System</span>
+          </h2>
+
+          <div className="mx-auto mt-10 grid max-w-4xl gap-3.5 sm:grid-cols-2">
+            {BENEFITS.map((item) => (
+              <div key={item.title} className="flex gap-3.5 rounded-2xl border border-[#ececec] bg-white p-5">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111] text-[13px] font-black text-white">
+                  ✓
+                </span>
+                <div>
+                  <p className="text-[17px] font-extrabold tracking-tight text-[#111]">{item.title}</p>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#555]">{item.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6: THE HONEST DEAL (BLACK-BORDERED PROMISE CARD) */}
+      <section className="bg-[#f6f4ef] px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-2xl">
+          <div className="rounded-3xl border-2 border-[#111] bg-white p-7 text-center sm:p-10">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#111] text-[20px] font-extrabold text-[#e0a83a]">
+              $0
+            </div>
+
+            <h2 className="mt-5 text-balance text-[28px] font-extrabold leading-tight tracking-[-0.02em] text-[#111] sm:text-[36px]">
+              Why Is Everything 100% Free? <span className={HIGHLIGHT}>Here Is The Honest Deal.</span>
             </h2>
-          </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {/* Built for you */}
-            <div className="rounded-2xl border border-accent/25 bg-surface p-6 shadow-xs sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full bg-accent-tint px-3.5 py-1 text-xs font-semibold text-accent-dark">
-                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-                Built for you if
-              </div>
-              <ul className="mt-6 space-y-4">
-                {builtForYou.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-[15px] leading-relaxed text-ink">
-                    <span
-                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-tint text-accent-dark"
-                      aria-hidden="true"
-                    >
-                      <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2">
-                        <path d="M3.5 8.5 6.5 11.5 12.5 5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Not for you */}
-            <div className="rounded-2xl border border-line bg-surface-muted/60 p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 py-1 text-xs font-semibold text-ink-soft">
-                <span className="h-2 w-2 rounded-full bg-ink-muted" aria-hidden="true" />
-                Not for you if
-              </div>
-              <ul className="mt-6 space-y-4">
-                {notForYou.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-[15px] leading-relaxed text-ink-soft">
-                    <span
-                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface text-ink-muted"
-                      aria-hidden="true"
-                    >
-                      <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2">
-                        <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" strokeLinecap="round" />
-                      </svg>
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive Tanzania FAQ */}
-        <section id="faq" className="scroll-mt-20 border-t border-line bg-surface-muted/50 py-16 sm:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6">
-            <div className="text-left sm:text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Common Questions</p>
-              <h2 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">
-                Frequently asked questions about the Tanzania pilot.
-              </h2>
-            </div>
-            <div className="mt-10">
-              <FaqAccordion />
-            </div>
-          </div>
-        </section>
-
-        {/* Application Section */}
-        <section id="apply" className="scroll-mt-16 border-t border-line bg-gradient-to-b from-paper to-accent-tint/40 py-16 sm:py-24">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Apply Free</p>
-              <h2 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">
-                Reserve your free spot in the Tanzania dropshipping pilot.
-              </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-ink-soft sm:text-base">
-                Whether you are starting from scratch or already selling on Instagram, TikTok, or WhatsApp, we&apos;ll
-                walk you through every step personally.
+            <div className="mt-6 space-y-3.5 text-[16.5px] leading-relaxed text-[#333] sm:text-[17px]">
+              <p>
+                <b className="font-extrabold text-[#111]">
+                  There is no course fee and no hidden upsell waiting behind this form.
+                </b>
               </p>
-
-              <div className="mt-8 space-y-4">
-                <div className="flex items-start gap-3.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-dark font-mono text-xs font-bold text-white">
-                    1
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-ink">Submit your details (60 seconds)</p>
-                    <p className="mt-0.5 text-sm text-ink-soft">
-                      Tell us who you are and what you&apos;d like to sell in Tanzania.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-dark font-mono text-xs font-bold text-white">
-                    2
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-ink">Receive your onboarding &amp; WhatsApp invite</p>
-                    <p className="mt-0.5 text-sm text-ink-soft">
-                      We email your training details and add you to the private Tanzania community.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-dark font-mono text-xs font-bold text-white">
-                    3
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-ink">Start free training &amp; 1-on-1 coaching</p>
-                    <p className="mt-0.5 text-sm text-ink-soft">
-                      Pick your product, test revonglobal.com, and fulfill your first real order.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Founder Reassurance Card */}
-              <div className="mt-8 rounded-2xl border border-line bg-surface p-5 shadow-2xs">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                  Direct from the Founder&apos;s Team
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                  &ldquo;This pilot is personally led by Dr Boaz Mkumbo MD and the Revon Global team to help Tanzanian
-                  sellers build real online businesses with reliable China → Tanzania fulfillment—zero upfront course
-                  fees.&rdquo;
-                </p>
-                <p className="mt-3 text-xs font-medium text-ink-muted">
-                  Questions before applying?{" "}
-                  <a
-                    href="mailto:drmd.136@mail.grokbot.com"
-                    className="font-semibold text-accent-dark underline-offset-4 hover:underline"
-                  >
-                    drmd.136@mail.grokbot.com
-                  </a>
-                </p>
-              </div>
+              <p>
+                We are launching the Tanzania Pilot for <b className="font-extrabold text-[#111]">revonglobal.com</b>.
+                Instead of pouring money into noisy ads, I would rather invest my time directly into Tanzanian
+                sellers—giving you the training, the private WhatsApp community, and{" "}
+                <b className="font-extrabold text-[#111]">personal 1-on-1 coaching for free.</b>
+              </p>
+              <p>
+                All we ask in return is simple: <b className="font-extrabold text-[#111]">take real action</b>, test
+                Revon Global&apos;s China → Tanzania fulfillment on real orders, and when you get real results,{" "}
+                <i className="text-[#111]">share an honest review of your experience.</i>
+              </p>
+              <p className="pt-1 font-extrabold text-[#111]">
+                You build your business. We earn genuine East African proof. Everyone wins.
+              </p>
             </div>
 
+            <p className="mt-6 font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-[#8a8a8a]">
+              — Dr Boaz Mkumbo MD · Revon Global
+            </p>
+          </div>
+
+          <div className="mt-8 text-center">
+            <a href="#apply" className={CTA_BTN}>
+              <span>CLAIM YOUR FREE PILOT SPOT</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7: VALUE STACK ("EVERYTHING YOU GET INSIDE THE FREE PILOT") */}
+      <section id="offer" className="bg-white px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-balance text-center text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#111] sm:text-[42px]">
+            Everything You Get Inside the{" "}
+            <span className={HIGHLIGHT}>Free Tanzania Pilot</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-[17px] leading-relaxed text-[#555]">
+            <b className="text-[#111]">One 60-second application. $0 pilot fee.</b> Full training, community, 1-on-1
+            coaching, and direct access to <i>revonglobal.com</i>.
+          </p>
+
+          <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-3xl border border-[#ececec] bg-white shadow-[0_20px_50px_-30px_rgba(0,0,0,0.25)]">
+            {STACK_ITEMS.map((item, idx) => (
+              <div
+                key={item.title}
+                className={`flex gap-4 p-5 sm:p-6 ${
+                  item.featured ? "bg-[#f6f4ef]" : idx > 0 ? "border-t border-[#f1f1f1]" : ""
+                }`}
+              >
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111] text-[15px] font-black text-white">
+                  ✓
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <p className="text-[17.5px] font-extrabold tracking-tight text-[#111] sm:text-[18px]">
+                      {item.title}
+                    </p>
+                    {item.badge && (
+                      <span className="rounded-full bg-[#111] px-2.5 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wider text-white">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#555]">{item.desc}</p>
+                  <span className="mt-2.5 inline-block rounded-full bg-[#e0a83a]/25 px-3 py-1 text-[12px] font-extrabold text-[#241804] sm:hidden">
+                    {item.price}
+                  </span>
+                </div>
+                <span className="hidden shrink-0 self-start rounded-full bg-[#e0a83a]/25 px-3.5 py-1 text-[13px] font-extrabold text-[#241804] sm:inline-block">
+                  {item.price}
+                </span>
+              </div>
+            ))}
+
+            {/* Stack Total Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-[#111] bg-[#111] px-6 py-5 text-white">
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#e0a83a]">
+                  Tanzania Pilot Cohort
+                </p>
+                <p className="mt-0.5 text-[19px] font-extrabold tracking-tight">
+                  Total Pilot Cost Today: FREE ($0)
+                </p>
+              </div>
+              <a
+                href="#apply"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#e0a83a] px-5 py-3 text-[14px] font-extrabold text-[#241804] transition hover:bg-[#e8b54f]"
+              >
+                Apply Free Now
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8: WHO THIS IS FOR / NOT FOR */}
+      <section className="bg-[#f6f4ef] px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-balance text-center text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#111] sm:text-[42px]">
+            This Pilot Is Built for Serious{" "}
+            <span className={HIGHLIGHT}>Tanzanian Action-Takers</span>
+          </h2>
+
+          <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-[#ececec] bg-white p-6 sm:p-7">
+              <p className="mb-4 text-[18px] font-extrabold text-[#111]">This is for you if:</p>
+              <ul className="space-y-3">
+                {FOR_YOU.map((line) => (
+                  <li key={line} className="flex gap-3 text-[15.5px] leading-snug text-[#333]">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111] text-[13px] font-black text-white">
+                      ✓
+                    </span>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-[#ececec] bg-white p-6 sm:p-7">
+              <p className="mb-4 text-[18px] font-extrabold text-[#111]">This isn&apos;t for you if:</p>
+              <ul className="space-y-3">
+                {NOT_FOR_YOU.map((line) => (
+                  <li key={line} className="flex gap-3 text-[15.5px] leading-snug text-[#444]">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f1eee7] text-[12px] font-black text-[#555]">
+                      ✕
+                    </span>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 9: FAQ ACCORDION */}
+      <section id="faq" className="bg-white px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="text-balance text-center text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#111] sm:text-[42px]">
+            Questions Tanzanian Sellers Ask{" "}
+            <span className={HIGHLIGHT}>Before They Join</span>
+          </h2>
+          <div className="mt-10">
+            <FaqAccordion items={FAQS} />
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 10: FINAL DARK HIGH-IMPACT CTA + APPLICATION FORM */}
+      <section id="apply" className="bg-[#111] px-4 py-16 text-white sm:py-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="font-mono text-[11.5px] font-bold uppercase tracking-[0.18em] text-[#e0a83a]">
+            Free Tanzania Pilot Cohort · Open Now
+          </p>
+          <h2 className="mt-3 text-balance text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white sm:text-[42px]">
+            Stop Waiting for &ldquo;Someday&rdquo; — Take Your First Real Step With Us Today
+          </h2>
+          <div className="mx-auto mt-5 max-w-2xl space-y-2.5 text-[16.5px] leading-relaxed text-white/85 sm:text-[18px]">
+            <p>
+              <b className="text-white">Free training. Private Tanzania WhatsApp community. 1-on-1 coaching.</b> Backed
+              by <span className="font-bold text-[#e0a83a]">revonglobal.com</span> China → Tanzania fulfillment.
+            </p>
+            <p className="text-[15.5px] text-white/70">
+              Fill out the 60-second application below to lock in your free pilot spot.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-9 max-w-xl">
             <LeadForm />
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
       {/* Footer */}
-      <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>
-            <span className="font-semibold text-ink">Revon Global</span> · Free Tanzania Dropshipping Pilot (East Africa
-            expansion next) ·{" "}
+      <footer className="border-t border-white/10 bg-[#111] px-4 py-10 text-center text-[13px] text-white/60">
+        <div className="mx-auto max-w-3xl space-y-3">
+          <p className="font-bold text-white/85">
+            Revon Global · Free Tanzania Dropshipping Pilot · Led by Dr Boaz Mkumbo MD
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <a
               href="https://revonglobal.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-accent-dark underline-offset-4 hover:underline"
+              className="underline decoration-white/30 underline-offset-4 transition hover:text-white"
             >
               revonglobal.com
             </a>
+            <a
+              href="mailto:drmd.136@mail.grokbot.com"
+              className="underline decoration-white/30 underline-offset-4 transition hover:text-white"
+            >
+              drmd.136@mail.grokbot.com
+            </a>
+          </div>
+          <p className="mx-auto max-w-xl text-[12px] leading-relaxed text-white/45">
+            Results depend on your product selection, marketing consistency, and execution. This pilot provides free
+            training, community support, 1-on-1 coaching, and access to revonglobal.com—it is not a guarantee of income.
           </p>
-          <a
-            href="mailto:drmd.136@mail.grokbot.com"
-            className="underline-offset-4 transition hover:text-ink hover:underline"
-          >
-            drmd.136@mail.grokbot.com
-          </a>
         </div>
       </footer>
-    </>
+    </main>
   );
 }

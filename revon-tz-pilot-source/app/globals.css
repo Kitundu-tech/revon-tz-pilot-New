@@ -1,38 +1,35 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #fafbf9;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f2f5f3;
-  --color-ink: #0b1311;
-  --color-ink-soft: #3c4a45;
-  --color-ink-muted: #64736d;
-  --color-line: #e2e8e4;
-  --color-line-strong: #c8d3cd;
-  --color-accent: #0f6b4f;
-  --color-accent-dark: #0b4f3a;
-  --color-accent-bright: #16a373;
-  --color-accent-tint: #ebf5f0;
-  --color-obsidian: #0b1311;
-  --color-obsidian-card: #101917;
-  --color-obsidian-line: #1f2e29;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --color-canvas: #ffffff;
+  --color-cream: #f6f4ef;
+  --color-ink: #111111;
+  --color-ink-body: #333333;
+  --color-ink-soft: #555555;
+  --color-ink-muted: #8a8a8a;
+  --color-amber: #e0a83a;
+  --color-amber-hover: #e8b54f;
+  --color-amber-ink: #241804;
+  --color-line: #ececec;
+  --color-line-warm: #e5e1d8;
+  --color-line-strong: #d9d4ca;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background: var(--color-paper);
+  background: #ffffff;
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: #ffffff;
+  color: #111111;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #cce8db;
-  color: #0b1311;
+  background: #e0a83a;
+  color: #241804;
 }
