@@ -56,7 +56,7 @@ const STEPS = [
       },
       {
         lead: "Fast onboarding confirmation.",
-        rest: "Your application goes directly to Dr Boaz Mkumbo MD's pilot onboarding queue so we can send your next steps promptly.",
+        rest: "Your application goes directly to Boaz Mkumbo's pilot onboarding queue so we can send your next steps promptly.",
       },
     ],
   },
@@ -105,7 +105,7 @@ const STEPS = [
     bullets: [
       {
         lead: "You don't just watch lessons—you take action.",
-        rest: "Dr Boaz Mkumbo MD works with pilot members 1-on-1 to turn theory into a real product offer and live sales channel.",
+        rest: "Boaz Mkumbo works with pilot members 1-on-1 to turn theory into a real product offer and live sales channel.",
       },
       {
         lead: "Fix the exact bottleneck holding you back.",
@@ -200,7 +200,7 @@ const STACK_ITEMS = [
     featured: false,
   },
   {
-    title: "Personal 1-on-1 Coaching With Dr Boaz Mkumbo MD",
+    title: "Personal 1-on-1 Coaching With Boaz Mkumbo",
     badge: "Pilot Exclusive",
     desc: "Hands-on 1-on-1 guidance to help you pick your niche, set up your selling channel, and take your first real step without getting stuck.",
     price: "FREE ($0)",
@@ -240,7 +240,7 @@ const NOT_FOR_YOU = [
 const FAQS: FaqItem[] = [
   {
     q: "Is this pilot genuinely 100% free? What is the catch?",
-    a: "Yes—100% free ($0) for training, the private Tanzania WhatsApp community, and 1-on-1 coaching. There is no hidden course fee. Here is the honest deal: we are growing Revon Global (revonglobal.com) across Tanzania and East Africa. Instead of paying for hype ads, Dr Boaz Mkumbo MD is investing time to coach pilot sellers directly so you can test Revon Global's China → Tanzania fulfillment and share an honest review when you get real results.",
+    a: "Yes—100% free ($0) for training, the private Tanzania WhatsApp community, and 1-on-1 coaching. There is no hidden course fee. Here is the honest deal: we are growing Revon Global (revonglobal.com) across Tanzania and East Africa. Instead of paying for hype ads, Boaz Mkumbo is investing time to coach pilot sellers directly so you can test Revon Global's China → Tanzania fulfillment and share an honest review when you get real results.",
   },
   {
     q: "How much capital do I need to start?",
@@ -264,7 +264,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "Who is leading this pilot?",
-    a: "The Tanzania pilot is led by Dr Boaz Mkumbo MD in partnership with Revon Global (revonglobal.com). Our focus is practical, transparent execution—helping Tanzanian sellers build real ecommerce businesses backed by a reliable China → Tanzania supply chain.",
+    a: "The Tanzania pilot is led by Boaz Mkumbo in partnership with Revon Global (revonglobal.com). Our focus is practical, transparent execution—helping Tanzanian sellers build real ecommerce businesses backed by a reliable China → Tanzania supply chain.",
   },
 ];
 
@@ -335,7 +335,7 @@ export default function HomePage() {
           <div className="inline-flex items-center gap-2 rounded-full border border-[#e5e1d8] bg-[#f6f4ef] px-4 py-1.5">
             <span className="h-2 w-2 rounded-full bg-[#e0a83a]" />
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#111]">
-              Led by Dr Boaz Mkumbo MD · Backed by revonglobal.com
+              Led by Boaz Mkumbo · Backed by revonglobal.com
             </span>
           </div>
 
@@ -361,7 +361,7 @@ export default function HomePage() {
             <li className="flex gap-2.5">
               <span className="font-black text-[#111]">✓</span>
               <span>
-                <b className="font-extrabold text-[#111]">Personal 1-on-1 coaching</b> with Dr Boaz Mkumbo MD so you
+                <b className="font-extrabold text-[#111]">Personal 1-on-1 coaching</b> with Boaz Mkumbo so you
                 take your first real step instead of getting stuck alone
               </span>
             </li>
@@ -438,11 +438,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 2: FOUNDER STORY — DR BOAZ MKUMBO MD & REVON GLOBAL */}
+      {/* SECTION 2: FOUNDER STORY — BOAZ MKUMBO & REVON GLOBAL */}
       <section className="bg-[#f6f4ef] px-4 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-balance text-center text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#111] sm:text-[42px]">
-            Meet Your Host — Dr Boaz Mkumbo MD &amp;{" "}
+            Meet Your Host — Boaz Mkumbo &amp;{" "}
             <span className={HIGHLIGHT}>Revon Global</span>
           </h2>
 
@@ -452,7 +452,7 @@ export default function HomePage() {
                 BM
               </div>
               <div>
-                <p className="text-[20px] font-extrabold tracking-tight text-[#111]">Dr Boaz Mkumbo MD</p>
+                <p className="text-[20px] font-extrabold tracking-tight text-[#111]">Boaz Mkumbo</p>
                 <p className="text-[14px] font-bold text-[#555]">
                   Founder &amp; Host · Revon Global Tanzania Pilot
                 </p>
@@ -461,7 +461,7 @@ export default function HomePage() {
 
             <div className="mt-6 space-y-4 text-[16.5px] leading-relaxed text-[#333] sm:text-[17px]">
               <p>
-                <b className="font-extrabold text-[#111]">I&apos;m Dr Boaz Mkumbo MD.</b>
+                <b className="font-extrabold text-[#111]">I&apos;m Boaz Mkumbo.</b>
               </p>
               <p>
                 Across Tanzania, thousands of smart, hardworking people want to build an ecommerce business—but they hit
@@ -739,7 +739,7 @@ export default function HomePage() {
             </div>
 
             <p className="mt-6 font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-[#8a8a8a]">
-              — Dr Boaz Mkumbo MD · Revon Global
+              — Boaz Mkumbo · Revon Global
             </p>
           </div>
 
@@ -901,7 +901,7 @@ export default function HomePage() {
       <footer className="border-t border-white/10 bg-[#111] px-4 py-10 text-center text-[13px] text-white/60">
         <div className="mx-auto max-w-3xl space-y-3">
           <p className="font-bold text-white/85">
-            Revon Global · Free Tanzania Dropshipping Pilot · Led by Dr Boaz Mkumbo MD
+            Revon Global · Free Tanzania Dropshipping Pilot · Led by Boaz Mkumbo
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <a

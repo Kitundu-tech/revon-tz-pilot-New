@@ -68,7 +68,7 @@ export default function LeadForm() {
           Asante{firstName ? `, ${firstName}` : ""}. Your free Tanzania pilot spot is saved.
         </h3>
         <p className="mt-3 text-[15.5px] leading-relaxed text-[#444]">
-          Dr Boaz Mkumbo MD&apos;s onboarding team has received your application. Keep an eye on your email and
+          Boaz Mkumbo&apos;s onboarding team has received your application. Keep an eye on your email and
           WhatsApp—we&apos;ll send your free training access, private Tanzania WhatsApp community invite, and next steps
           shortly.
         </p>

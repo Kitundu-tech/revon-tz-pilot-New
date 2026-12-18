@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Revon Global · Free Tanzania Dropshipping Pilot",
   description:
-    "Start dropshipping in Tanzania with zero upfront stock—guided step by step for free by Dr Boaz Mkumbo MD and Revon Global. China to Tanzania factory sourcing, quality-check photos, mobile money/bank/card wallet, air freight fulfillment, private WhatsApp community, and 1-on-1 coaching.",
+    "Start dropshipping in Tanzania with zero upfront stock—guided step by step for free by Boaz Mkumbo and Revon Global. China to Tanzania factory sourcing, quality-check photos, mobile money/bank/card wallet, air freight fulfillment, private WhatsApp community, and 1-on-1 coaching.",
   openGraph: {
     title: "Revon Global · Free Tanzania Dropshipping Pilot",
     description:
