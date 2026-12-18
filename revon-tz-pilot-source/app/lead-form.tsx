@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputClass =
-  "mt-2 block w-full rounded-md border border-line-strong bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-muted/70 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15";
+  "mt-1.5 block w-full rounded-xl border border-line-strong bg-paper px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted/70 outline-none transition focus:border-accent focus:bg-white focus:ring-3 focus:ring-accent/15";
 
 export default function LeadForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -53,23 +53,33 @@ export default function LeadForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-lg border border-line bg-paper p-8 sm:p-10" role="status" aria-live="polite">
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent">You&apos;re in</p>
-        <h3 className="mt-3 font-serif text-2xl leading-snug text-ink sm:text-3xl">
-          Thank you{firstName ? `, ${firstName}` : ""}. Your spot is saved.
+      <div
+        className="rounded-2xl border border-accent/25 bg-surface p-7 shadow-sm sm:p-10"
+        role="status"
+        aria-live="polite"
+      >
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent-tint text-accent">
+          <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-accent">Application Received</p>
+        <h3 className="mt-2 font-serif text-2xl leading-snug text-ink sm:text-3xl">
+          Asante{firstName ? `, ${firstName}` : ""}. Your free pilot spot is saved.
         </h3>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-soft">
-          We&apos;ve received your signup for the free Tanzania dropshipping training. We&apos;ll email you the training
-          details, WhatsApp community access, and next steps shortly.
+        <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
+          Dr Boaz&apos;s onboarding team has received your application. Keep an eye on your email and WhatsApp—we&apos;ll
+          send your training access, private Tanzania WhatsApp community invite, and next steps shortly.
         </p>
-        <div className="mt-8 flex flex-col gap-3 border-t border-line pt-6 text-[15px] sm:flex-row sm:items-center sm:gap-6">
+        <div className="mt-7 flex flex-col gap-3 border-t border-line pt-6 text-sm sm:flex-row sm:items-center sm:gap-6">
           <a
             href="https://revonglobal.com"
-            className="font-medium text-accent underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-accent underline-offset-4 hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Browse the Revon Global catalog →
+            Explore revonglobal.com
+            <span aria-hidden="true">→</span>
           </a>
           <a
             href="mailto:drmd.136@mail.grokbot.com"
@@ -83,13 +93,36 @@ export default function LeadForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-lg border border-line bg-paper p-6 sm:p-10" noValidate>
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form
+      onSubmit={onSubmit}
+      className="rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-9"
+      noValidate
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-line pb-5">
+        <div>
+          <h3 className="text-lg font-semibold text-ink">Free Tanzania Pilot Application</h3>
+          <p className="mt-0.5 text-sm text-ink-muted">Takes under 60 seconds · Zero payment required</p>
+        </div>
+        <span className="shrink-0 rounded-full bg-accent-tint px-3 py-1 text-xs font-semibold text-accent-dark">
+          100% Free
+        </span>
+      </div>
+
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-ink">
             Full name <span className="text-accent">*</span>
           </label>
-          <input id="name" name="name" type="text" required autoComplete="name" maxLength={120} className={inputClass} />
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            autoComplete="name"
+            maxLength={120}
+            placeholder="e.g. Amina Hassan"
+            className={inputClass}
+          />
         </div>
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-ink">
@@ -102,14 +135,15 @@ export default function LeadForm() {
             required
             autoComplete="email"
             maxLength={200}
+            placeholder="you@example.com"
             className={inputClass}
           />
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-5">
         <label htmlFor="whatsapp" className="block text-sm font-medium text-ink">
-          WhatsApp number <span className="font-normal text-ink-muted">(optional)</span>
+          WhatsApp number <span className="font-normal text-ink-muted">(for Tanzania community invite)</span>
         </label>
         <input
           id="whatsapp"
@@ -122,9 +156,9 @@ export default function LeadForm() {
         />
       </div>
 
-      <div className="mt-6">
+      <div className="mt-5">
         <label htmlFor="storeOrNiche" className="block text-sm font-medium text-ink">
-          Your experience, niche, or store link <span className="text-accent">*</span>
+          What do you want to sell, or your current page/store? <span className="text-accent">*</span>
         </label>
         <input
           id="storeOrNiche"
@@ -132,15 +166,21 @@ export default function LeadForm() {
           type="text"
           required
           maxLength={300}
-          placeholder="e.g. “new to dropshipping” or instagram.com/yourshop"
+          placeholder="e.g. New to dropshipping — beauty & accessories on Instagram/WhatsApp"
           className={inputClass}
         />
       </div>
 
-      <label className="mt-8 flex cursor-pointer items-start gap-3 rounded-md border border-line bg-white px-4 py-3 text-[15px] leading-relaxed text-ink transition has-[:checked]:border-accent has-[:checked]:bg-accent-tint/60 hover:border-line-strong">
-        <input type="checkbox" name="confirm" required className="mt-1 h-4 w-4 shrink-0 accent-[#0f6b4f]" />
+      <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-paper px-4 py-3.5 text-sm leading-relaxed text-ink transition has-[:checked]:border-accent has-[:checked]:bg-accent-tint/70 hover:border-line-strong">
+        <input
+          type="checkbox"
+          name="confirm"
+          required
+          className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#0f6b4f]"
+        />
         <span>
-          I&apos;m based in Tanzania and happy to share an honest review if I succeed. <span className="text-accent">*</span>
+          I&apos;m based in Tanzania and happy to share an honest review of Revon Global once I see real results.{" "}
+          <span className="text-accent">*</span>
         </span>
       </label>
 
@@ -151,20 +191,23 @@ export default function LeadForm() {
       </div>
 
       {error && (
-        <p className="mt-6 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+        <p className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
           {error}
         </p>
       )}
 
-      <div className="mt-8 flex flex-col gap-3">
+      <div className="mt-6 flex flex-col gap-3">
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex w-full items-center justify-center rounded-md bg-ink px-6 py-3.5 text-center text-[15px] font-medium text-white transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:self-start"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent-dark px-6 py-3.5 text-center text-[15px] font-semibold text-white shadow-xs transition hover:bg-accent focus:outline-none focus:ring-3 focus:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {status === "submitting" ? "Sending…" : "Join the free Tanzania dropshipping training"}
+          <span>{status === "submitting" ? "Submitting your application…" : "Apply for the Free Tanzania Pilot"}</span>
+          {status !== "submitting" && <span aria-hidden="true">→</span>}
         </button>
-        <p className="text-xs leading-relaxed text-ink-muted">Free. No payment details needed. Tanzania pilot only.</p>
+        <p className="text-center text-xs leading-relaxed text-ink-muted">
+          100% free pilot · No card or payment details required · Tanzania sellers only
+        </p>
       </div>
     </form>
   );
