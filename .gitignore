@@ -42,3 +42,7 @@ next-env.d.ts
 
 # local previews
 preview-*.png
+
+# nested source app artifacts
+revon-tz-pilot-source/node_modules/
+revon-tz-pilot-source/.next/
